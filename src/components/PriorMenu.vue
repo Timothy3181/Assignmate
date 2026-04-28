@@ -10,8 +10,8 @@
         (e: 'update:modelValue', value: Priority): void
     }>()
 
-    const show_menu = ref(false)
-    const select_ref = ref<HTMLElement | null>(null)
+    const shwoMenu = ref(false)
+    const selectRef = ref<HTMLElement | null>(null)
 
     const priorityTextMap: Record<Priority, string> = {
         low: 'Low',
@@ -24,18 +24,18 @@
     })
 
     function toggleMenu() {
-        show_menu.value = !show_menu.value
+        shwoMenu.value = !shwoMenu.value
     }
 
     function selectPriority(priority: Priority) {
         emit('update:modelValue', priority)
-        show_menu.value = false
+        shwoMenu.value = false
     }
 
     function missClicked(event: MouseEvent) {
         const target = event.target as Node
-        if (select_ref.value && !select_ref.value.contains(target)) {
-            show_menu.value = false
+        if (selectRef.value && !selectRef.value.contains(target)) {
+            shwoMenu.value = false
         }
     }
 
@@ -49,17 +49,17 @@
 </script>
 
 <template>
-    <div ref="select_ref" class="priority-select">
+    <div ref="selectRef" class="priority-select">
         <button
             type="button"
             class="priority-trigger"
-            :class="{ open: show_menu }"
+            :class="{ open: shwoMenu }"
             @click="toggleMenu"
         >
             <span>{{ currentText }}</span>
         </button>
 
-        <div v-if="show_menu" class="priority-menu">
+        <div v-if="shwoMenu" class="priority-menu">
             <button
                 type="button"
                 class="priority-option low"

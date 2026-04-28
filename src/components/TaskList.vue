@@ -21,14 +21,14 @@
         show_add_task.value = false
     }
 
-    function toggleComplete(taskId: number) {
-        const target = tasks.value.find(task => task.id === taskId)
+    function toggleComplete(taskID: number) {
+        const target = tasks.value.find(task => task.id === taskID)
         if (!target) return
         target.complete = !target.complete
     }
 
-    function deleteTask(taskId: number) {
-        tasks.value = tasks.value.filter(task => task.id !== taskId)
+    function deleteTask(taskID: number) {
+        tasks.value = tasks.value.filter(task => task.id !== taskID)
     }
 </script>
 

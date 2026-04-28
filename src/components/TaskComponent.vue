@@ -12,8 +12,8 @@
     }>()
 
     defineEmits<{
-        (e: 'toggle-complete', taskId: number): void
-        (e: 'delete-task', taskId: number): void
+        (e: 'toggle-complete', taskID: number): void
+        (e: 'delete-task', taskID: number): void
     }>()
 </script>
 

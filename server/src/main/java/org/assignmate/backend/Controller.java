@@ -54,5 +54,4 @@ public class Controller {
     public void setTaskComplete(@PathVariable int task_id, @RequestBody CompleteRequest req) {
         respo.setTaskComplete(task_id, req.getComplete());
     }
-
 }

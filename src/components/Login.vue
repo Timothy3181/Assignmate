@@ -39,16 +39,16 @@
         try {
             const res = await axios.get(`http://localhost:8080/api/users/username/${username.value}/tasks`)
 
-            const res_data = res.data
+            const resData = res.data
 
-            if (!res_data) {
+            if (!resData) {
                 throw Error()
             }
 
-            user.id = res_data.ID
-            user.name = res_data.name
-            user.password = res_data.password
-            user.tasks = res_data.tasks.map(json2TaskItem)
+            user.id = resData.ID
+            user.name = resData.name
+            user.password = resData.password
+            user.tasks = resData.tasks.map(json2TaskItem)
 
             console.log(user.tasks)
 
@@ -60,16 +60,16 @@
             emit("loginSuccess", user)
         } catch(e) {
             try {
-                const create_res = await axios.post(
+                const createRes = await axios.post(
                     'http://localhost:8080/api/users',
                     {
                         name: username.value,
                         password: password.value
                     }
                 )
-                user.id = create_res.data.ID
-                user.name = create_res.data.name
-                user.password = create_res.data.password
+                user.id = createRes.data.ID
+                user.name = createRes.data.name
+                user.password = createRes.data.password
                 user.tasks = []
 
                 emit("loginSuccess", user)

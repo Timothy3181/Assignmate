@@ -1,12 +1,8 @@
 package org.assignmate.backend;
 
-import java.sql.PreparedStatement;
-import java.sql.Statement;
 import java.util.List;
 
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.support.GeneratedKeyHolder;
-import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
 @Repository
@@ -19,17 +15,9 @@ public class RespoSrv {
 
     public User addUser(String name, String password) {
         String sql = "INSERT INTO users (username, password) VALUES (?, ?)";
-
-        KeyHolder keyHolder = new GeneratedKeyHolder();
-        jdbc_template.update(connection -> {
-            PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-            ps.setString(1, name);
-            ps.setString(2, password);
-            return ps;
-        }, keyHolder);
+        jdbc_template.update(sql, name, password);
 
         User user = new User();
-        user.setID(keyHolder.getKey().longValue());
         user.setName(name);
         user.setPassword(password);
         return user;
@@ -47,8 +35,8 @@ public class RespoSrv {
 
     public void setTaskComplete(int task_id, Boolean complete) {
         String sql = "UPDATE tasks SET complete = ? WHERE id = ?";
-        System.out.println("task_id = " + task_id);
-        System.out.println("complete = " + complete);
+        // System.out.println("task_id = " + task_id);
+        // System.out.println("complete = " + complete);
         jdbc_template.update(sql, complete, task_id);
     }
 

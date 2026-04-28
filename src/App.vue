@@ -7,36 +7,36 @@
     import Login from './components/Login.vue'
     import axios from 'axios'
 
-    const show_task_add = ref(false)
+    const showTaskAdd = ref(false)
 
-    const login_user = ref<any>(null)
+    const loginUser = ref<any>(null)
 
     const today = new Date()
-    const selected_date = ref(
+    const selectDate = ref(
         `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
     )
 
     const tasks = ref<TaskItem[]>([])
 
     const filteredTasks = computed(() => {
-        return tasks.value.filter(task => task.deadline === selected_date.value)
+        return tasks.value.filter(task => task.deadline === selectDate.value)
     })
 
     async function refreshTasks() {
         const res = await axios.get(
-            `http://localhost:8080/api/users/username/${login_user.value.name}/tasks`
+            `http://localhost:8080/api/users/username/${loginUser.value.name}/tasks`
         )
 
         tasks.value = (res.data.tasks || []).map(json2TaskItem)
     }
 
     async function handleAddTask(task: TaskItem) {
-        if (!login_user.value || !login_user.value.id) {
+        if (!loginUser.value || !loginUser.value.id) {
             return
         }
         try {
             await axios.post(
-                `http://localhost:8080/api/users/${login_user.value.id}/tasks`,
+                `http://localhost:8080/api/users/${loginUser.value.id}/tasks`,
                 {
                     name: task.name,
                     deadline: task.deadline,
@@ -47,22 +47,22 @@
 
             await refreshTasks()
 
-            selected_date.value = task.deadline
-            show_task_add.value = false
+            selectDate.value = task.deadline
+            showTaskAdd.value = false
         } catch(e) {
             return
         } 
     }
 
     async function handleLoginSuccess(user: any) {
-        login_user.value = user
+        loginUser.value = user
         await refreshTasks()
     }
 
     function handleLogout() {
-        login_user.value = null
+        loginUser.value = null
         tasks.value = []
-        show_task_add.value = false
+        showTaskAdd.value = false
     }
 
     async function toggleComplete(task_id: number) {
@@ -100,13 +100,13 @@
     }
 
     function handleSelectDate(date: string) {
-        selected_date.value = date
+        selectDate.value = date
     }
 </script>
 
 <template>
     <Login
-        v-if="!login_user"
+        v-if="!loginUser"
         @login-success="handleLoginSuccess"
     />
 
@@ -116,7 +116,7 @@
                 <div>
                     <p class="user-card-label">Logged in as</p>
                     <h3 class="user-card-name">
-                        {{ login_user.name }}
+                        {{ loginUser.name }}
                     </h3>
                 </div>
 
@@ -127,20 +127,20 @@
 
             <Calendar
                 :tasks="tasks"
-                :selected-date="selected_date"
+                :selected-date="selectDate"
                 @select-date="handleSelectDate"
             />
         </section>
 
         <section class="right-panel">
-            <template v-if="!show_task_add">
+            <template v-if="!showTaskAdd">
                 <div class="panel-header">
                     <div class="panel-title-group">
                         <h2 class="panel-title">Task List</h2>
-                        <p class="panel-date">{{ selected_date }}</p>
+                        <p class="panel-date">{{ selectDate }}</p>
                     </div>
 
-                    <button class="add-bottom" @click="show_task_add = true">+</button>
+                    <button class="add-bottom" @click="showTaskAdd = true">+</button>
                 </div>
 
                 <div class="task-list-wrapper">
@@ -164,10 +164,10 @@
                 <div class="panel-header">
                     <div class="panel-title-group">
                         <h2 class="panel-title">Add Task</h2>
-                        <p class="panel-date">Selected date: {{ selected_date }}</p>
+                        <p class="panel-date">Selected date: {{ selectDate }}</p>
                     </div>
 
-                    <button class="close-bottom" @click="show_task_add = false">×</button>
+                    <button class="close-bottom" @click="showTaskAdd = false">×</button>
                 </div>
 
                 <div class="task-list-wrapper">
